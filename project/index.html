@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Substation Automation Simulator</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header>
+<h1>Digital Substation Automation Simulator</h1>
+<p>SCADA Dashboard</p>
+</header>
+
+<div class="container">
+
+<section class="grid">
+
+<div class="card">
+<h2>IED 1</h2>
+<table>
+<tr><td>Voltage</td><td id="ied1Voltage">--</td></tr>
+<tr><td>Current</td><td id="ied1Current">--</td></tr>
+<tr><td>Frequency</td><td id="ied1Frequency">--</td></tr>
+<tr><td>Temperature</td><td id="ied1Temperature">--</td></tr>
+<tr><td>Power</td><td id="ied1Power">--</td></tr>
+<tr><td>Breaker</td><td id="ied1Breaker">--</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>IED 2</h2>
+<table>
+<tr><td>Voltage</td><td id="ied2Voltage">--</td></tr>
+<tr><td>Current</td><td id="ied2Current">--</td></tr>
+<tr><td>Frequency</td><td id="ied2Frequency">--</td></tr>
+<tr><td>Temperature</td><td id="ied2Temperature">--</td></tr>
+<tr><td>Power</td><td id="ied2Power">--</td></tr>
+<tr><td>Breaker</td><td id="ied2Breaker">--</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>RTU</h2>
+<pre id="rtuData"></pre>
+</div>
+
+<div class="card">
+<h2>Gateway</h2>
+<div id="gatewayProtocol">IEC61850 → IEC104 → Modbus</div>
+<pre id="gatewayData"></pre>
+</div>
+
+<div class="card">
+<h2>Ethernet Switch</h2>
+<p>Connected Devices: <span id="connectedDevices">6</span></p>
+<p>Packet Count: <span id="packetCount">0</span></p>
+<p>Status: <span id="switchStatus">Online</span></p>
+</div>
+
+<div class="card">
+<h2>SCADA</h2>
+<table>
+<tr><td>Voltage</td><td id="scadaVoltage">--</td></tr>
+<tr><td>Current</td><td id="scadaCurrent">--</td></tr>
+<tr><td>Frequency</td><td id="scadaFrequency">--</td></tr>
+<tr><td>Temperature</td><td id="scadaTemperature">--</td></tr>
+<tr><td>Power</td><td id="scadaPower">--</td></tr>
+<tr><td>Breaker</td><td id="scadaBreaker">--</td></tr>
+<tr><td>Communication</td><td id="commStatus">Online</td></tr>
+<tr><td>Alarm</td><td id="alarmStatus">Normal</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>HMI Controls</h2>
+<button id="openBreaker">Open Breaker</button>
+<button id="closeBreaker">Close Breaker</button>
+<button id="generateFault">Generate Fault</button>
+<button id="resetAlarm">Reset Alarm</button>
+<button id="exportHistorian">
+  Export Historian CSV
+</button>
+<button id="exportDisturbance">
+    Export Disturbance
+</button>
+<button id="raiseTap">
+    Raise Tap
+</button>
+<button id="lowerTap">
+    Lower Tap
+</button>
+</div>
+
+<div class="card full">
+<h2>Network Topology</h2>
+<div class="topology">
+<span class="node" id="n1">IED1</span> →
+<span class="node" id="n2">IED2</span> →
+<span class="node" id="n3">RTU</span> →
+<span class="node" id="n4">Switch</span> →
+<span class="node" id="n5">Gateway</span> →
+<span class="node" id="n6">SCADA</span> →
+<span class="node" id="n7">HMI</span>
+</div>
+</div>
+
+<!-- ===================================================== -->
+<!-- SINGLE LINE DIAGRAM -->
+<!-- ===================================================== -->
+
+<div class="card full">
+
+<h2>Interactive Single Line Diagram</h2>
+
+<svg id="sld" width="1200" height="350">
+
+<!-- Incoming Line -->
+
+<line
+x1="40"
+y1="170"
+x2="140"
+y2="170"
+stroke="#22c55e"
+stroke-width="6"
+id="line1"
+/>
+
+<!-- Breaker -->
+
+<rect
+id="breaker1"
+x="140"
+y="155"
+width="30"
+height="30"
+fill="#22c55e"
+stroke="white"
+stroke-width="2"
+/>
+
+<!-- Line -->
+
+<line
+x1="170"
+y1="170"
+x2="260"
+y2="170"
+stroke="#22c55e"
+stroke-width="6"
+id="line2"
+/>
+
+<!-- CT -->
+
+<circle
+
+cx="300"
+
+cy="170"
+
+r="16"
+
+stroke="orange"
+
+stroke-width="4"
+
+fill="none"
+
+id="ct1"
+
+/>
+
+<!-- Line -->
+
+<line
+x1="316"
+y1="170"
+x2="420"
+y2="170"
+stroke="#22c55e"
+stroke-width="6"
+id="line3"
+/>
+
+<!-- Transformer -->
+
+<circle
+
+cx="470"
+
+cy="155"
+
+r="18"
+
+stroke="#3b82f6"
+
+stroke-width="4"
+
+fill="none"
+
+/>
+
+<circle
+
+cx="470"
+
+cy="185"
+
+r="18"
+
+stroke="#3b82f6"
+
+stroke-width="4"
+
+fill="none"
+
+/>
+
+<!-- Line -->
+
+<line
+
+x1="490"
+
+y1="170"
+
+x2="620"
+
+y2="170"
+
+stroke="#22c55e"
+
+stroke-width="6"
+
+id="line4"
+
+/>
+
+<!-- PT -->
+
+<rect
+
+x="620"
+
+y="145"
+
+width="25"
+
+height="50"
+
+fill="none"
+
+stroke="cyan"
+
+stroke-width="3"
+
+id="pt1"
+
+/>
+
+<!-- Line -->
+
+<line
+
+x1="645"
+
+y1="170"
+
+x2="760"
+
+y2="170"
+
+stroke="#22c55e"
+
+stroke-width="6"
+
+id="line5"
+
+/>
+
+<!-- Busbar -->
+
+<line
+
+x1="760"
+
+y1="90"
+
+x2="760"
+
+y2="250"
+
+stroke="#ffffff"
+
+stroke-width="10"
+
+id="busbar"
+
+/>
+
+<!-- Feeder 1 -->
+
+<line
+
+x1="760"
+
+y1="120"
+
+x2="930"
+
+y2="120"
+
+stroke="#22c55e"
+
+stroke-width="5"
+
+id="feeder1"
+
+/>
+
+<rect
+
+id="breaker2"
+
+x="850"
+
+y="105"
+
+width="28"
+
+height="30"
+
+fill="#22c55e"
+
+/>
+
+<!-- Feeder 2 -->
+
+<line
+
+x1="760"
+
+y1="220"
+
+x2="930"
+
+y2="220"
+
+stroke="#22c55e"
+
+stroke-width="5"
+
+id="feeder2"
+
+/>
+
+<rect
+
+id="breaker3"
+
+x="850"
+
+y="205"
+
+width="28"
+
+height="30"
+
+fill="#22c55e"
+
+/>
+
+<!-- Labels -->
+
+<text
+
+x="55"
+
+y="145"
+
+fill="white"
+
+font-size="14"
+
+>Grid</text>
+
+<text
+
+x="135"
+
+y="145"
+
+fill="white"
+
+font-size="14"
+
+>Main CB</text>
+
+<text
+
+x="287"
+
+y="145"
+
+fill="orange"
+
+font-size="14"
+
+>CT</text>
+
+<text
+
+x="445"
+
+y="130"
+
+fill="#60a5fa"
+
+font-size="14"
+
+>TR</text>
+
+<text
+
+x="615"
+
+y="135"
+
+fill="cyan"
+
+font-size="14"
+
+>PT</text>
+
+<text
+
+x="742"
+
+y="270"
+
+fill="white"
+
+font-size="14"
+
+>Bus</text>
+
+<text
+
+x="945"
+
+y="125"
+
+fill="white"
+
+font-size="14"
+
+>Feeder A</text>
+
+<text
+
+x="945"
+
+y="225"
+
+fill="white"
+
+font-size="14"
+
+>Feeder B</text>
+
+</svg>
+
+</div>
+
+<div class="card full">
+<h2>Protocol Log</h2>
+<pre id="protocolLog"></pre>
+</div>
+
+<div class="card full">
+<h2>Alarm Log</h2>
+<div id="alarmLog"></div>
+</div>
+
+<div class="card full">
+<h2>Event Log</h2>
+<table>
+<thead>
+<tr><th>Time</th><th>Device</th><th>Event</th><th>Protocol</th></tr>
+</thead>
+<tbody id="eventTable"></tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>Voltage</h2>
+<canvas id="voltageChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Current</h2>
+<canvas id="currentChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Frequency</h2>
+<canvas id="frequencyChart"></canvas>
+</div>
+
+</section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+body{
+background:#0f172a;
+color:#e5e7eb;
+}
+header{
+background:#111827;
+padding:20px;
+text-align:center;
+border-bottom:2px solid #22c55e;
+}
+header h1{
+color:#22c55e;
+margin-bottom:5px;
+}
+.container{
+padding:20px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+}
+.card{
+background:#1e293b;
+border:1px solid #334155;
+border-radius:12px;
+padding:16px;
+box-shadow:0 0 15px rgba(0,0,0,.35);
+transition:.3s;
+animation:fade .4s ease;
+}
+.card:hover{
+transform:translateY(-4px);
+border-color:#22c55e;
+}
+.full{
+grid-column:1/-1;
+}
+h2{
+color:#38bdf8;
+margin-bottom:12px;
+font-size:20px;
+}
+table{
+width:100%;
+border-collapse:collapse;
+}
+td,th{
+padding:8px;
+border-bottom:1px solid #334155;
+text-align:left;
+}
+th{
+background:#0f172a;
+}
+button{
+padding:10px 16px;
+margin:6px;
+border:none;
+border-radius:8px;
+background:#2563eb;
+color:#fff;
+cursor:pointer;
+transition:.25s;
+font-weight:bold;
+}
+button:hover{
+background:#1d4ed8;
+}
+button:nth-child(3){
+background:#dc2626;
+}
+button:nth-child(4){
+background:#16a34a;
+}
+pre{
+background:#0b1220;
+padding:10px;
+border-radius:8px;
+height:180px;
+overflow:auto;
+white-space:pre-wrap;
+font-size:13px;
+color:#7dd3fc;
+}
+#alarmLog{
+height:150px;
+overflow:auto;
+background:#0b1220;
+padding:10px;
+border-radius:8px;
+}
+.alarm{
+color:#ef4444;
+font-weight:bold;
+margin-bottom:5px;
+}
+.normal{
+color:#22c55e;
+}
+.topology{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+align-items:center;
+gap:12px;
+font-weight:bold;
+font-size:18px;
+}
+.node{
+padding:10px 16px;
+border-radius:999px;
+background:#14532d;
+color:white;
+border:2px solid #22c55e;
+box-shadow:0 0 10px rgba(34,197,94,.5);
+}
+.node.offline{
+background:#7f1d1d;
+border-color:#ef4444;
+box-shadow:0 0 10px rgba(239,68,68,.5);
+}
+canvas{
+background:#fff;
+border-radius:10px;
+padding:8px;
+}
+tbody{
+display:block;
+max-height:260px;
+overflow:auto;
+}
+thead,tbody tr{
+display:table;
+width:100%;
+table-layout:fixed;
+}
+#switchStatus,#commStatus{
+color:#22c55e;
+font-weight:bold;
+}
+#alarmStatus{
+font-weight:bold;
+}
+@keyframes fade{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+@media(max-width:768px){
+.topology{
+font-size:14px;
+}
+button{
+width:100%;
+margin:6px 0;
+}
+header h1{
+font-size:24px;
+}
+}
+
+/* =======================================================
+   PART 11B
+   SINGLE LINE DIAGRAM
+======================================================= */
+
+#sld{
+
+width:100%;
+
+height:auto;
+
+background:#0f172a;
+
+border:2px solid #334155;
+
+border-radius:10px;
+
+padding:15px;
+
+}
+
+/* =======================================================
+   POWER LINES
+======================================================= */
+
+#sld line{
+
+transition:.4s;
+
+}
+
+.line-energized{
+
+stroke:#22c55e !important;
+
+filter:drop-shadow(0 0 8px #22c55e);
+
+}
+
+.line-fault{
+
+stroke:#ef4444 !important;
+
+animation:faultFlash .5s infinite;
+
+}
+
+/* =======================================================
+   BREAKERS
+======================================================= */
+
+#breaker1,
+#breaker2,
+#breaker3{
+
+transition:.4s;
+
+cursor:pointer;
+
+}
+
+.breaker-closed{
+
+fill:#22c55e !important;
+
+filter:drop-shadow(0 0 10px #22c55e);
+
+}
+
+.breaker-open{
+
+fill:#ef4444 !important;
+
+filter:drop-shadow(0 0 10px #ef4444);
+
+}
+
+/* =======================================================
+   TRANSFORMER
+======================================================= */
+
+#sld circle{
+
+transition:.4s;
+
+}
+
+.transformer-normal{
+
+stroke:#3b82f6;
+
+filter:drop-shadow(0 0 10px #3b82f6);
+
+}
+
+.transformer-fault{
+
+stroke:#ef4444;
+
+animation:rotateTransformer 2s linear infinite;
+
+}
+
+/* =======================================================
+   CT / PT
+======================================================= */
+
+#ct1{
+
+stroke:orange;
+
+}
+
+#pt1{
+
+stroke:cyan;
+
+}
+
+.instrument-active{
+
+filter:drop-shadow(0 0 12px yellow);
+
+}
+
+/* =======================================================
+   BUSBAR
+======================================================= */
+
+#busbar{
+
+transition:.4s;
+
+}
+
+.bus-live{
+
+stroke:#22c55e !important;
+
+filter:drop-shadow(0 0 15px #22c55e);
+
+}
+
+.bus-dead{
+
+stroke:#ef4444 !important;
+
+}
+
+/* =======================================================
+   FEEDERS
+======================================================= */
+
+#feeder1,
+#feeder2{
+
+transition:.4s;
+
+}
+
+.feeder-live{
+
+stroke:#22c55e;
+
+}
+
+.feeder-off{
+
+stroke:#ef4444;
+
+}
+
+/* =======================================================
+   TEXT
+======================================================= */
+
+#sld text{
+
+font-family:Arial;
+
+font-size:14px;
+
+font-weight:bold;
+
+user-select:none;
+
+}
+
+/* =======================================================
+   ANIMATIONS
+======================================================= */
+
+@keyframes faultFlash{
+
+0%{
+
+opacity:1;
+
+}
+
+50%{
+
+opacity:.25;
+
+}
+
+100%{
+
+opacity:1;
+
+}
+
+}
+
+@keyframes rotateTransformer{
+
+0%{
+
+transform-origin:center;
+
+transform:rotate(0deg);
+
+}
+
+100%{
+
+transform-origin:center;
+
+transform:rotate(360deg);
+
+}
+
+}
+
+@keyframes powerFlow{
+
+0%{
+
+stroke-dashoffset:20;
+
+}
+
+100%{
+
+stroke-dashoffset:0;
+
+}
+
+}
+
+/* =======================================================
+   LIVE POWER FLOW
+======================================================= */
+
+.power-flow{
+
+stroke-dasharray:12 6;
+
+animation:powerFlow .5s linear infinite;
+
+}
+
+/* =======================================================
+   RESPONSIVE
+======================================================= */
+
+@media(max-width:900px){
+
+#sld{
+
+overflow-x:auto;
+
+}
+
+}
